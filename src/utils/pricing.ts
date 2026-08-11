@@ -2,7 +2,7 @@ import type { Room } from '../data/rooms';
 import type { ExtraSelection } from '../data/extras';
 import { EXTRAS } from '../data/extras';
 import { SITE } from '../data/site';
-import { dominantSeasonForRange, SEASON_LABELS, SEASON_MULTIPLIER, type Season } from './seasons';
+import { dominantSeasonForRange, SEASON_LABELS, type Season } from './seasons';
 
 export function formatCOP(amount: number): string {
   return new Intl.NumberFormat('es-CO', {
@@ -63,6 +63,13 @@ export function calculateExtras(extras: ExtraSelection[], nights: number): { lin
   };
 }
 
+/** Returns the exact per-night price for the room based on season */
+function roomPriceForSeason(room: Room, season: Season): number {
+  if (season === 'alta') return room.highPrice;
+  if (season === 'media') return room.midPrice;
+  return room.basePrice;
+}
+
 export function calculateStay(
   room: Room,
   checkIn: Date,
@@ -73,15 +80,12 @@ export function calculateStay(
 ): PriceBreakdown {
   const nights = nightsBetween(checkIn, checkOut) || 1;
   const season = dominantSeasonForRange(checkIn, checkOut);
-  const multiplier = SEASON_MULTIPLIER[season];
-  let basePerNight = room.basePrice * multiplier;
+  const pricePerNight = roomPriceForSeason(room, season);
 
-  const extraGuests = Math.max(0, guests - room.maxGuests);
-  if (extraGuests > 0 && room.extraGuestNote) {
-    basePerNight += extraGuests * SITE.extraGuestLowSeason * multiplier;
-  }
+  // Multiplier kept for display purposes (ratio vs base)
+  const multiplier = room.basePrice > 0 ? pricePerNight / room.basePrice : 1;
 
-  const adjustedPerNight = Math.round(basePerNight);
+  const adjustedPerNight = pricePerNight;
   const subtotal = adjustedPerNight * nights * roomsCount;
   const iva = Math.round(subtotal * SITE.ivaRate);
   const total = subtotal + iva;

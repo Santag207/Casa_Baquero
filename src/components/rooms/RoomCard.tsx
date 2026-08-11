@@ -14,13 +14,17 @@ interface RoomCardProps {
 }
 
 const SLUG_TO_KEY: Record<string, keyof Translations['roomsData']> = {
-  'doble-estandar': 'dobleEstandar',
-  'doble-premium': 'doblePremium',
-  'doble-deluxe': 'dobleDeluxe',
-  triple: 'triple',
-  cuadruple: 'cuadruple',
-  familiar: 'familiar',
-  'cabana-6': 'cabana6',
+  'hab-101': 'hab101',
+  'hab-102': 'hab102',
+  'hab-103': 'hab103',
+  'hab-201': 'hab201',
+  'hab-202': 'hab202',
+  'hab-203': 'hab203',
+  'hab-204': 'hab204',
+  'hab-205': 'hab205',
+  'hab-206': 'hab206',
+  'hab-207': 'hab207',
+  'cabana': 'cabana',
 };
 
 export function RoomCard({ room, index = 0, variant = 'default' }: RoomCardProps) {

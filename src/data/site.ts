@@ -73,7 +73,7 @@ export const HOME_BLOCKS = [
 
 export const FACILITIES_TEXT = [
   'Finca Hotel Casa Baquero está ubicado a 10 minutos de Villavicencio por la antigua vía a Restrepo, cerca al Aeropuerto y al Bioparque Los Ocarros.',
-  'Nueve amplias y cómodas habitaciones con TV, wi-fi y baño privado con vista a la piscina y los jardines.',
+  'Once amplias y cómodas habitaciones con TV satelital, wi-fi y baño privado con vista a la piscina y los jardines.',
   'Piscina, zonas verdes, zona BBQ y variedad de juegos: billar, ping-pong, mini-tejo y volley.',
   'Te esperamos en el llano Colombiano.',
 ];

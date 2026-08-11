@@ -345,13 +345,17 @@ export interface Translations {
     emptyState: string;
   };
   roomsData: {
-    dobleEstandar: RoomTranslation;
-    doblePremium: RoomTranslation;
-    dobleDeluxe: RoomTranslation;
-    triple: RoomTranslation;
-    cuadruple: RoomTranslation;
-    familiar: RoomTranslation;
-    cabana6: RoomTranslation;
+    hab101: RoomTranslation;
+    hab102: RoomTranslation;
+    hab103: RoomTranslation;
+    hab201: RoomTranslation;
+    hab202: RoomTranslation;
+    hab203: RoomTranslation;
+    hab204: RoomTranslation;
+    hab205: RoomTranslation;
+    hab206: RoomTranslation;
+    hab207: RoomTranslation;
+    cabana: RoomTranslation;
   };
   common: {
     previous: string;
