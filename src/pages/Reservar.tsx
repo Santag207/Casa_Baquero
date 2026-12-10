@@ -1,4 +1,4 @@
-/* Reservar en tres pasos: fechas, habitación y tus datos.
+/* Reservar en cuatro pasos cortos: personas, fechas, habitación y tus datos.
    Lo que se va eligiendo se guarda mientras la pestaña esté abierta y cada
    paso queda en el historial: devolverse nunca borra nada. */
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
@@ -15,7 +15,7 @@ import { cotizar, crearReserva, disponibilidad, enviarAviso } from '../lib/api';
 import { enlaceWhatsApp, fechaCorta, hoyISO, noches, nochesDe, pesos, sumarDias } from '../lib/fechas';
 import type { Cotizacion, Extra, Habitacion, Ocupado } from '../lib/tipos';
 
-const PASOS: Clave[] = ['pasoFechas', 'pasoCuartos', 'pasoDatos'];
+const PASOS: Clave[] = ['personasTitulo', 'pasoFechas', 'pasoCuartos', 'pasoDatos'];
 const FECHA = /^\d{4}-\d{2}-\d{2}$/;
 const GUARDADO = 'cb-reserva';
 
@@ -106,7 +106,9 @@ export function Reservar() {
 
   // Lo que venía en el enlace ya se leyó: se quita para que no vuelva a pisar los cambios.
   useEffect(() => {
-    if (['entrada', 'salida', 'personas', 'hab'].some((k) => params.has(k))) setParams({}, { replace: true });
+    if (!['entrada', 'salida', 'personas', 'hab'].some((k) => params.has(k))) return;
+    // Quien ya escribió personas y fechas en la portada pasa directo a las habitaciones.
+    setParams(params.get('entrada') && params.get('salida') ? { paso: '3' } : {}, { replace: true });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
@@ -169,7 +171,8 @@ export function Reservar() {
   const ponerCantidad = (id: string, n: number) => cambiar({ cantidades: { ...b.cantidades, [id]: n } });
 
   // ---------- Pasos ----------
-  const maximo = !fechasListas ? 0 : !(seleccion.length && cupo >= personas) ? 1 : 2;
+  // Hasta qué paso se puede llegar: 0 personas, 1 fechas, 2 habitación, 3 datos.
+  const maximo = !fechasListas ? 1 : !(seleccion.length && cupo >= personas) ? 2 : 3;
   const pedidoPaso = (Number(params.get('paso')) || 1) - 1;
   const paso = Math.min(Math.max(pedidoPaso, 0), maximo);
   const enlacePaso = (n: number) => ({ search: n ? `?paso=${n + 1}` : '' });
@@ -241,14 +244,14 @@ export function Reservar() {
 
   /** Lo que falta para poder seguir; vacío si ya se puede. */
   const falta =
-    paso === 0
+    paso === 1
       ? !entrada ? tx('tocaLlegada') : !salida ? tx('tocaSalida') : ''
-      : paso === 1
+      : paso === 2
         ? !seleccion.length ? tx('eligeHabitacion') : cupo < personas ? tx('faltanCupos', { n: personas - cupo }) : ''
         : '';
 
   const botonSeguir =
-    paso < 2 ? (
+    paso < 3 ? (
       <button type="button" className="btn btn--primary" disabled={Boolean(falta)} onClick={() => ir(paso + 1)}>
         {tx('continuar')} <ArrowRight size={16} />
       </button>
@@ -288,7 +291,7 @@ export function Reservar() {
             {PASOS.map((p, i) => (
               <li key={p} className={i === paso ? 'pasos__actual' : i < paso ? 'pasos__hecho' : ''}>
                 <button type="button" disabled={i === paso || i > maximo} onClick={() => ir(i)} aria-current={i === paso ? 'step' : undefined}>
-                  <span>{i < paso ? <Check size={14} /> : i + 1}</span> {tx(p)}
+                  <span>{i < paso ? <Check size={14} /> : i + 1}</span> <em className="pasos__nombre">{tx(p)}</em>
                 </button>
               </li>
             ))}
@@ -306,6 +309,23 @@ export function Reservar() {
       <div className="container reservar__rejilla">
         <div className="reservar__paso" key={paso}>
           {paso === 0 && (
+            <section className="caja">
+              <h2>{tx('cuantos')}</h2>
+              <p className="suave caja__ayuda">{tx('cuantosSub')}</p>
+              <div className="personas">
+                <div>
+                  <span className="personas__quien"><i><User size={20} aria-hidden /></i>{tx('adultos')}</span>
+                  <Contador valor={adultos} min={1} max={40} onChange={(n) => cambiar({ adultos: n })} nombre={tx('adultos')} />
+                </div>
+                <div>
+                  <span className="personas__quien"><i><Baby size={20} aria-hidden /></i>{tx('ninos')}</span>
+                  <Contador valor={ninos} max={30} onChange={(n) => cambiar({ ninos: n })} nombre={tx('ninos')} />
+                </div>
+              </div>
+            </section>
+          )}
+
+          {paso === 1 && (
             <>
               <section className="caja">
               <h2>{tx('cuando')}</h2>
@@ -352,23 +372,10 @@ export function Reservar() {
                 onChange={(a, s) => cambiar({ entrada: a, salida: s })}
               />
               </section>
-              <section className="caja">
-              <h2>{tx('cuantos')}</h2>
-              <div className="personas">
-                <div>
-                  <span className="personas__quien"><i><User size={20} aria-hidden /></i>{tx('adultos')}</span>
-                  <Contador valor={adultos} min={1} max={40} onChange={(n) => cambiar({ adultos: n })} nombre={tx('adultos')} />
-                </div>
-                <div>
-                  <span className="personas__quien"><i><Baby size={20} aria-hidden /></i>{tx('ninos')}</span>
-                  <Contador valor={ninos} max={30} onChange={(n) => cambiar({ ninos: n })} nombre={tx('ninos')} />
-                </div>
-              </div>
-              </section>
             </>
           )}
 
-          {paso === 1 && (
+          {paso === 2 && (
             <>
               <div className="caja caja--titulo">
                 <div>
@@ -451,7 +458,7 @@ export function Reservar() {
             </>
           )}
 
-          {paso === 2 && (
+          {paso === 3 && (
             <>
               <section className="caja">
               <form id="datos" onSubmit={enviar} className="formulario">
@@ -518,19 +525,22 @@ export function Reservar() {
             <div>
               <dt>
                 {tx('pasoFechas')}
-                {paso > 0 && <button type="button" className="enlace-boton" onClick={() => ir(0)}>{tx('cambiar')}</button>}
+                {paso > 1 && <button type="button" className="enlace-boton" onClick={() => ir(1)}>{tx('cambiar')}</button>}
               </dt>
               <dd>{fechasListas ? `${fechaCorta(entrada, lang)} → ${fechaCorta(salida, lang)}` : tx('eligeFecha')}</dd>
             </div>
             <div>
-              <dt>{tx('personasTitulo')}</dt>
+              <dt>
+                {tx('personasTitulo')}
+                {paso > 0 && <button type="button" className="enlace-boton" onClick={() => ir(0)}>{tx('cambiar')}</button>}
+              </dt>
               <dd>{personas}{fechasListas ? ` · ${textoNoches(noches(entrada, salida))}` : ''}</dd>
             </div>
-            {seleccion.length > 0 && paso === 2 && (
+            {seleccion.length > 0 && paso === 3 && (
               <div>
                 <dt>
                   {tx('pasoCuartos')}
-                  <button type="button" className="enlace-boton" onClick={() => ir(1)}>{tx('cambiar')}</button>
+                  <button type="button" className="enlace-boton" onClick={() => ir(2)}>{tx('cambiar')}</button>
                 </dt>
                 <dd>{seleccion.map((h) => h.nombre).join(', ')}</dd>
               </div>
@@ -574,31 +584,31 @@ export function Reservar() {
         </aside>
       </div>
 
-      {/* Aparece abajo apenas elige algo: seguir nunca obliga a bajar toda la página. */}
-      {(paso > 0 || entrada) && (
-        <div className={`barra-reserva${falta ? '' : ' barra-reserva--lista'}`}>
-          {paso > 0 && (
-            <button type="button" className="barra-reserva__atras" onClick={atras}>
-              <ArrowLeft size={20} aria-hidden /> <span>{tx('atras')}</span>
-            </button>
-          )}
-          <div className="barra-reserva__info" aria-live="polite">
-            {falta ? (
-              <span>{falta}</span>
-            ) : (
-              <button type="button" onClick={() => document.getElementById('resumen')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
-                <small>
-                  {seleccion.length && paso > 0
+      {/* Siempre abajo: seguir nunca obliga a bajar toda la página. */}
+      <div className={`barra-reserva${falta ? '' : ' barra-reserva--lista'}`}>
+        {paso > 0 && (
+          <button type="button" className="barra-reserva__atras" onClick={atras}>
+            <ArrowLeft size={20} aria-hidden /> <span>{tx('atras')}</span>
+          </button>
+        )}
+        <div className="barra-reserva__info" aria-live="polite">
+          {falta ? (
+            <span>{falta}</span>
+          ) : (
+            <button type="button" onClick={() => document.getElementById('resumen')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}>
+              <small>
+                {paso === 0
+                  ? textoPersonas
+                  : paso > 1 && seleccion.length
                     ? seleccion.map((h) => h.nombre).join(', ')
                     : `${textoNoches(noches(entrada, salida))} · ${textoPersonas}`}
-                </small>
-                {cotizacion && paso > 0 && <strong>{pesos(cotizacion.total)}</strong>}
-              </button>
-            )}
-          </div>
-          {botonSeguir}
+              </small>
+              {cotizacion && paso > 1 && <strong>{pesos(cotizacion.total)}</strong>}
+            </button>
+          )}
         </div>
-      )}
+        {botonSeguir}
+      </div>
     </div>
   );
 }

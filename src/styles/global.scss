@@ -1,7 +1,7 @@
 @use 'variables' as *;
 @use 'themes';
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap');
 
 :root {
   --header-height: #{$header-height};
@@ -80,6 +80,11 @@ img {
 button {
   font-family: inherit;
   cursor: pointer;
+}
+
+// Números del mismo alto que las letras mayúsculas (si no, "2026" se ve enano).
+body {
+  font-variant-numeric: lining-nums;
 }
 
 .sr-only {

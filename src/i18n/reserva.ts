@@ -5,12 +5,13 @@ import { useLanguage } from '../context/LanguageContext';
 const T = {
   // Reservar
   reservaTitulo: ['Reserva tu estadía', 'Book your stay', 'Réservez votre séjour', 'Prenota il tuo soggiorno'],
-  reservaSub: ['Tres pasos y quedan apartadas tus fechas.', 'Three steps and your dates are held.', 'Trois étapes et vos dates sont réservées.', 'Tre passi e le tue date sono bloccate.'],
+  reservaSub: ['Cuatro pasos cortos y quedan apartadas tus fechas.', 'Four short steps and your dates are held.', 'Quatre petites étapes et vos dates sont réservées.', 'Quattro brevi passi e le tue date sono bloccate.'],
   pasoFechas: ['Fechas', 'Dates', 'Dates', 'Date'],
   pasoCuartos: ['Habitación', 'Room', 'Chambre', 'Camera'],
   pasoExtras: ['Extras', 'Extras', 'Options', 'Extra'],
   pasoDatos: ['Tus datos', 'Your details', 'Vos coordonnées', 'I tuoi dati'],
   cuando: ['¿Cuándo vienen?', 'When are you coming?', 'Quand venez-vous ?', 'Quando venite?'],
+  cuantosSub: ['Así te mostramos las habitaciones donde caben todos.', 'So we can show you rooms that fit everyone.', 'Pour vous proposer les chambres adaptées.', 'Così ti mostriamo le camere adatte a tutti.'],
   cuantos: ['¿Cuántos son?', 'How many are you?', 'Combien êtes-vous ?', 'In quanti siete?'],
   adultos: ['Adultos', 'Adults', 'Adultes', 'Adulti'],
   ninos: ['Niños', 'Children', 'Enfants', 'Bambini'],
