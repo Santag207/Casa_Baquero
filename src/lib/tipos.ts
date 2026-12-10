@@ -276,3 +276,31 @@ export type DatosPago = { instrucciones: string; correo_avisos: string; telefono
 export type ItemRevision = { id: string; area: string; nombre: string; orden: number; activo: boolean };
 
 export type Foto = { id: string; url: string; titulo: string; album: string; orden: number; visible: boolean };
+
+export type Tarea = {
+  id: string;
+  titulo: string;
+  nota: string;
+  habitacion_id: string | null;
+  habitacion: string | null;
+  es_aseo: boolean;
+  fecha: string;
+  diaria: boolean;
+  asignada_a: string | null;
+  asignada_nombre: string;
+  mia: boolean;
+  hecha: boolean;
+  hecha_por: string;
+};
+
+export type ListaTareas = { hoy: string; tareas: Tarea[] };
+
+export type NuevaTarea = {
+  titulo: string;
+  nota: string;
+  habitacion_id: string;
+  asignada_a: string;
+  fecha: string;
+  diaria: boolean;
+  es_aseo: boolean;
+};

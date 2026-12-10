@@ -34,7 +34,8 @@ export async function instalar() {
   if (!guardado) return;
   aviso = null;
   cambio();
-  await guardado.prompt();
+  // Si el navegador no puede mostrarlo ahora, queda el botón con los pasos.
+  await guardado.prompt().catch(() => {});
 }
 
 export const esApp = () =>

@@ -1,6 +1,7 @@
 /* Ingreso del equipo, compartido por el panel, la recepción y la app. */
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
+import { InstalarApp } from '../components/hotel/InstalarApp';
 import { cerrarSesion, iniciarSesion } from '../lib/api';
 import { supabase } from '../lib/supabase';
 import { useSesion } from './useSesion';
@@ -51,6 +52,7 @@ function Ingreso({ titulo, aviso }: { titulo: string; aviso?: string }) {
         {error && <p className="aviso aviso--error" role="alert">{error}</p>}
         <button className="btn btn--primary" disabled={entrando}>{entrando ? 'Entrando…' : 'Entrar'}</button>
       </form>
+      <InstalarApp />
       <Link to="/" className="suave">Volver a la página</Link>
     </Marco>
   );

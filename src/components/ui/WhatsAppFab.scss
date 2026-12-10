@@ -8,27 +8,23 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  background: $color-text;
+  background: #128c4a;
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   box-shadow: $shadow-lg;
-  transition: transform 0.2s $ease-out, background $transition;
+  transition: transform 0.2s $ease-out, background 0.2s ease;
 
-  &:hover {
-    transform: scale(1.05);
-    background: #000;
-    color: #fff;
+  &:active {
+    transform: scale(0.95);
   }
 
-  [data-theme='dark'] & {
-    background: var(--cb-text);
-    color: var(--cb-bg);
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
-      background: var(--cb-bg);
-      color: var(--cb-text);
-      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.15);
+      transform: scale(1.05);
+      background: #0f7a40;
+      color: #fff;
     }
   }
 }

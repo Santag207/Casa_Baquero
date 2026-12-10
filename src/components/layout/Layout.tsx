@@ -20,7 +20,8 @@ export function Layout() {
         </AnimatePresence>
       </main>
       <Footer />
-      <WhatsAppFab />
+      {/* En Reservar estorba: la barra de abajo ya trae su propio WhatsApp. */}
+      {location.pathname !== '/reservar' && <WhatsAppFab />}
     </>
   );
 }

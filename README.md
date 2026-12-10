@@ -90,3 +90,15 @@ entre canales y el resumen de cada mañana.
 - `supabase/migrations` — base de datos · `supabase/functions` — correos, calendarios, cuentas
 - `public/img` — fotos optimizadas (las originales están en `Fotos_Finca_Fotos_Baquero`, fuera del repositorio)
 - `src/data/respaldo.json` — copia de las habitaciones que se muestra si la base no responde
+
+## Tareas del equipo
+
+En el panel → **Tareas**: tocar qué hay que hacer, quién y cuándo. A esa persona le
+llega una notificación (si activó los avisos) y la ve al entrar a la app, donde la
+marca con un toque. Cuando un huésped sale, el aseo del cuarto se anota solo.
+Los trabajadores solo ven sus tareas y las que no tienen a nadie asignado.
+
+## Cambios de opinión del huésped
+
+La reserva recuerda lo elegido aunque la persona se devuelva o recargue. Mientras no
+haya pagado, puede cancelar su apartado desde el enlace de su reserva.

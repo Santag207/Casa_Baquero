@@ -62,8 +62,14 @@ export function Calendario({ entrada, salida, libre, onChange }: Props) {
               <button
                 key={dia}
                 type="button"
-                className={['cal__dia', extremo && 'cal__dia--extremo', dentro && 'cal__dia--dentro', ocupado && !extremo && 'cal__dia--ocupado']
-                  .filter(Boolean).join(' ')}
+                className={[
+                  'cal__dia',
+                  extremo && 'cal__dia--extremo',
+                  entrada && salida && dia === entrada && 'cal__dia--inicio',
+                  entrada && dia === salida && 'cal__dia--fin',
+                  dentro && 'cal__dia--dentro',
+                  ocupado && !extremo && 'cal__dia--ocupado',
+                ].filter(Boolean).join(' ')}
                 disabled={!activo}
                 aria-pressed={extremo}
                 aria-label={`${dia}${ocupado ? `, ${tx('ocupado')}` : ''}`}

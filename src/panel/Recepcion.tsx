@@ -9,6 +9,7 @@ import { AvisosCelular } from './AvisosCelular';
 import { Escaner } from './Escaner';
 import { Ficha } from './Ficha';
 import { Hoy } from './vistas/Hoy';
+import { Tareas } from './vistas/Tareas';
 import { useEsAdmin } from './useEsAdmin';
 
 export function Recepcion() {
@@ -64,6 +65,7 @@ function Contenido() {
           <Ficha key={qr} qr={qr} />
         ) : (
           <>
+            <InstalarApp />
             <div className="recepcion__acciones">
               <button type="button" className="btn btn--primary" onClick={() => setEscaneando(true)}>
                 <ScanLine size={20} /> Escanear QR
@@ -74,9 +76,9 @@ function Contenido() {
               </form>
             </div>
             {error && <p className="aviso aviso--error" role="alert">{error}</p>}
+            <Tareas admin={admin} />
             <Hoy admin={admin} />
             <AvisosCelular />
-            <InstalarApp />
           </>
         )}
       </main>

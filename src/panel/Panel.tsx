@@ -12,9 +12,11 @@ import { Equipo } from './vistas/Equipo';
 import { Hoy } from './vistas/Hoy';
 import { Precios } from './vistas/Precios';
 import { Reservas } from './vistas/Reservas';
+import { Tareas } from './vistas/Tareas';
 
 const VISTAS = [
   ['hoy', 'Hoy'],
+  ['tareas', 'Tareas'],
   ['calendario', 'Calendario'],
   ['reservas', 'Reservas'],
   ['canales', 'Booking y Airbnb'],
@@ -34,8 +36,11 @@ export function Panel() {
 function Contenido() {
   const [params, setParams] = useSearchParams();
   const [vista, setVista] = useState<string>(() => params.get('ver') ?? 'hoy');
+  /** A quién se le va a dar una tarea, cuando se llega desde Equipo. */
+  const [para, setPara] = useState('');
 
-  const cambiar = (v: string) => {
+  const cambiar = (v: string, persona = '') => {
+    setPara(persona);
     setVista(v);
     setParams(v === 'hoy' ? {} : { ver: v }, { replace: true });
   };
@@ -58,14 +63,15 @@ function Contenido() {
         ))}
       </nav>
       <main className="panel-app__contenido">
+        <InstalarApp />
         {vista === 'hoy' && <Hoy admin />}
+        {vista === 'tareas' && <Tareas key={para} admin para={para} />}
         {vista === 'calendario' && <Calendario />}
         {vista === 'reservas' && <Reservas />}
         {vista === 'canales' && <Canales />}
         {vista === 'precios' && <Precios />}
-        {vista === 'equipo' && <Equipo />}
+        {vista === 'equipo' && <Equipo darTarea={(persona) => cambiar('tareas', persona)} />}
         {vista === 'ajustes' && <Ajustes />}
-        <InstalarApp />
       </main>
     </div>
   );

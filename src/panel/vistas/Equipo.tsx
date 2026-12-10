@@ -1,6 +1,6 @@
 /* Cuentas del equipo y la lista que se revisa al entregar un cuarto. */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
-import { MessageCircle, Pencil, Plus, ShieldCheck, Trash2, UserPlus, Wand2 } from 'lucide-react';
+import { ListChecks, MessageCircle, Pencil, Plus, ShieldCheck, Trash2, UserPlus, Wand2 } from 'lucide-react';
 import {
   borrarItem, cambiarClave, crearPersona, editarPersona, eliminarPersona, equipo, guardarItem, itemsRevision, soyDueno,
 } from '../../lib/api';
@@ -20,10 +20,11 @@ function claveAlAzar(): string {
   }).join('');
 }
 
-export function Equipo() {
+export function Equipo({ darTarea }: { darTarea: (persona: string) => void }) {
   const [personas, setPersonas] = useState<Persona[]>([]);
   const [dueno, setDueno] = useState(false);
-  const [nueva, setNueva] = useState(NUEVA);
+  // La contraseña ya viene puesta: solo hay que escribir nombre y correo.
+  const [nueva, setNueva] = useState(() => ({ ...NUEVA, clave: claveAlAzar() }));
   const [creada, setCreada] = useState<typeof NUEVA | null>(null);
   const [editando, setEditando] = useState<(Persona & { clave: string }) | null>(null);
   const [porBorrar, setPorBorrar] = useState('');
@@ -62,7 +63,7 @@ export function Equipo() {
     void intentar(async () => {
       await crearPersona(d);
       setCreada(d);
-      setNueva(NUEVA);
+      setNueva({ ...NUEVA, clave: claveAlAzar() });
     });
   };
 
@@ -96,6 +97,9 @@ export function Equipo() {
                       ? <small><ShieldCheck size={13} /> Esta cuenta no se puede eliminar</small>
                       : <small>{p.telefono ? `WhatsApp +${p.telefono}` : 'Sin WhatsApp'}{!p.avisos && ' · sin avisos'}</small>}
                   </span>
+                  {porBorrar !== p.user_id && (
+                    <button type="button" className="btn btn--outline btn--chico" onClick={() => darTarea(p.user_id)}><ListChecks size={15} /> Dar tarea</button>
+                  )}
                   {puedo && porBorrar !== p.user_id && (
                     <span className="botones">
                       <button type="button" className="boton-icono" aria-label={`Editar a ${nombre}`} onClick={() => setEditando(editando?.user_id === p.user_id ? null : { ...p, clave: '' })}><Pencil size={15} /></button>
@@ -146,7 +150,7 @@ export function Equipo() {
               <label className="campo"><span>Contraseña</span><input required minLength={8} maxLength={72} autoComplete="new-password" value={nueva.clave} onChange={(e) => setNueva({ ...nueva, clave: e.target.value })} /><small>Mínimo 8, con letras y números.</small></label>
             </div>
             <div className="botones">
-              <button type="button" className="btn btn--outline btn--chico" onClick={() => setNueva({ ...nueva, clave: claveAlAzar() })}><Wand2 size={15} /> Crear contraseña</button>
+              <button type="button" className="btn btn--outline btn--chico" onClick={() => setNueva({ ...nueva, clave: claveAlAzar() })}><Wand2 size={15} /> Otra contraseña</button>
               <button className="btn btn--primary btn--chico" disabled={ocupado}><UserPlus size={15} /> Crear cuenta</button>
             </div>
           </form>

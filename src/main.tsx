@@ -6,6 +6,7 @@ import App from './App.tsx';
 import './styles/global.scss';
 import './styles/layout.scss';
 import './styles/hotel.scss';
+import './styles/reserva.scss';
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

@@ -2,13 +2,22 @@
    Se abre con el enlace secreto, o buscando con código y celular. */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CalendarPlus, MessageCircle, Upload } from 'lucide-react';
+import { CalendarPlus, Check, CircleCheckBig, CircleX, Clock, Copy, Heart, Hourglass, MessageCircle, Upload } from 'lucide-react';
 import { CodigoQR } from '../components/reserva/CodigoQR';
 import { useCatalogo } from '../context/Catalogo';
 import { useTexto } from '../i18n/reserva';
-import { consultarReserva, reservaPorToken, subirComprobante } from '../lib/api';
+import { cancelarApartado, consultarReserva, reservaPorToken, subirComprobante } from '../lib/api';
 import { enlaceGoogleCalendar, enlaceWhatsApp, fechaLarga, pesos } from '../lib/fechas';
 import type { ReservaHuesped } from '../lib/tipos';
+
+const SELLO = {
+  pendiente: Clock,
+  en_revision: Hourglass,
+  confirmada: CircleCheckBig,
+  completada: Heart,
+  cancelada: CircleX,
+  vencida: CircleX,
+};
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -65,6 +74,7 @@ export function MiReserva() {
   }
 
   return (
+    <div className="reserva-fondo">
     <div className="angosto">
       <h1>{tx('miReserva')}</h1>
       <p className="suave">{tx('miReservaSub')}</p>
@@ -81,6 +91,7 @@ export function MiReserva() {
         <button className="btn btn--primary" disabled={buscando}>{tx('buscar')}</button>
       </form>
     </div>
+    </div>
   );
 }
 
@@ -89,6 +100,17 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
   const { ajustes } = useCatalogo();
   const [subiendo, setSubiendo] = useState(false);
   const [error, setError] = useState('');
+  const [porCancelar, setPorCancelar] = useState(false);
+  const [copiado, setCopiado] = useState(false);
+  const Sello = SELLO[r.estado];
+  /** Por dónde va: apartado, pago y confirmación. */
+  const etapa = r.estado === 'pendiente' ? 1 : r.estado === 'en_revision' ? 2 : 3;
+
+  const copiar = () =>
+    navigator.clipboard.writeText(r.instrucciones_pago).then(() => {
+      setCopiado(true);
+      window.setTimeout(() => setCopiado(false), 2000);
+    }).catch(() => {});
   const activa = ['pendiente', 'en_revision', 'confirmada'].includes(r.estado);
   const sitio = ajustes.url_sitio || window.location.origin;
 
@@ -106,36 +128,53 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
     }
   };
 
+  const cancelar = async () => {
+    setError('');
+    try {
+      await cancelarApartado(r.token);
+      await actualizar();
+    } catch (e) {
+      setError(e instanceof Error ? e.message : '');
+    }
+    setPorCancelar(false);
+  };
+
   const hablar = enlaceWhatsApp(ajustes.whatsapp, `Hola Casa Baquero, sobre mi reserva ${r.codigo} a nombre de ${r.nombre}.`);
 
   return (
+    <div className="reserva-fondo">
     <div className="angosto reserva-vista">
       <header className={`reserva-vista__estado reserva-vista__estado--${r.estado}`}>
+        <Sello aria-hidden />
         <h1>{tx(`est_${r.estado}`)}</h1>
         <p>{r.nombre}</p>
-      </header>
-
-      <section className="tarjeta reserva-vista__codigo">
-        <span className="suave">{tx('tuCodigo')}</span>
-        <strong>{r.codigo}</strong>
-        <p className="suave">{tx('guarda')}</p>
         {activa && (
-          <>
-            <CodigoQR texto={`${sitio}/verificar/${r.qr}`} alt={`QR ${r.codigo}`} />
-            <p className="suave">{tx('muestraQR')}</p>
-          </>
+          <ol className="avance">
+            {(['avanceApartado', 'avancePago', 'avanceConfirmada'] as const).map((clave, i) => (
+              <li key={clave} className={i < etapa ? 'avance--hecho' : i === etapa ? 'avance--actual' : ''} aria-current={i === etapa ? 'step' : undefined}>
+                <i aria-hidden />
+                {tx(clave)}
+              </li>
+            ))}
+          </ol>
         )}
-      </section>
+      </header>
 
       {r.estado === 'pendiente' && (
         <section className="tarjeta reserva-vista__pago">
           <h2>{tx('paga', { v: pesos(r.anticipo) })}</h2>
           {r.vence_en && (
-            <p className="suave">
+            <p className="plazo">
+              <Clock size={15} aria-hidden />
               {tx('antesDe', { f: new Date(r.vence_en).toLocaleString(lang === 'es' ? 'es-CO' : lang, { dateStyle: 'medium', timeStyle: 'short' }) })}
             </p>
           )}
           <p className="reserva-vista__instrucciones">{r.instrucciones_pago || tx('sinInstrucciones')}</p>
+          {r.instrucciones_pago && (
+            <button type="button" className="enlace-boton copiar" onClick={() => void copiar()}>
+              {copiado ? <Check size={16} /> : <Copy size={16} />} {tx(copiado ? 'copiado' : 'copiarPago')}
+            </button>
+          )}
           <label className="btn btn--primary subir">
             <Upload size={17} /> {subiendo ? tx('subiendo') : tx('subirComprobante')}
             <input type="file" accept="image/jpeg,image/png,application/pdf" disabled={subiendo} onChange={(e) => void subir(e.target.files?.[0])} />
@@ -144,6 +183,19 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
         </section>
       )}
       {r.estado === 'en_revision' && <p className="aviso aviso--bien">{tx('recibido')}</p>}
+
+      <section className="tarjeta reserva-vista__codigo">
+        <span className="suave">{tx('tuCodigo')}</span>
+        <strong>{r.codigo}</strong>
+        <p className="suave">{tx('guarda')}</p>
+        {activa && (
+          <>
+            <div className="boleta__corte" aria-hidden />
+            <CodigoQR texto={`${sitio}/verificar/${r.qr}`} alt={`QR ${r.codigo}`} />
+            <p className="suave">{tx('muestraQR')}</p>
+          </>
+        )}
+      </section>
 
       <section className="tarjeta">
         <dl className="datos">
@@ -161,6 +213,23 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
           )}
         </dl>
       </section>
+
+      {r.estado === 'pendiente' && (
+        <div className="cancelar">
+          {porCancelar ? (
+            <div className="aviso aviso--alerta">
+              <p>{tx('seguroCancelar')}</p>
+              <div className="cancelar__botones">
+                <button type="button" className="btn btn--peligro btn--chico" onClick={() => void cancelar()}>{tx('siCancelar')}</button>
+                <button type="button" className="btn btn--outline btn--chico" onClick={() => setPorCancelar(false)}>{tx('noCancelar')}</button>
+              </div>
+            </div>
+          ) : (
+            <button type="button" className="enlace-boton" onClick={() => setPorCancelar(true)}>{tx('cancelarApartado')}</button>
+          )}
+        </div>
+      )}
+      {!activa && <Link className="btn btn--primary" to="/reservar">{tx('reservarOtras')}</Link>}
 
       <div className="reserva-vista__acciones">
         {activa && (
@@ -182,6 +251,7 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
           <Link className="btn btn--ghost" to="/mi-reserva">{tx('otraReserva')}</Link>
         )}
       </div>
+    </div>
     </div>
   );
 }

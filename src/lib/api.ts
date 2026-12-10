@@ -2,7 +2,7 @@
 import { db, fallo, rpc } from './supabase';
 import type {
   Ajustes, Bloque, CanalExterno, Conflicto, Cotizacion, DatosPago, Extra, ExtraElegido,
-  Ficha, Foto, Habitacion, ItemRevision, Limpieza, Ocupado, Persona, PuntoRevisado,
+  Ficha, Foto, Habitacion, ItemRevision, Limpieza, ListaTareas, NuevaTarea, Ocupado, Persona, PuntoRevisado,
   Reserva, ReservaHuesped, Rol, Tablero, Temporada,
 } from './tipos';
 
@@ -45,6 +45,9 @@ export const reservaPorToken = (token: string) => rpc<ReservaHuesped | null>('re
 
 export const consultarReserva = (codigo: string, telefono: string) =>
   rpc<ReservaHuesped | null>('consultar_reserva', { p_codigo: codigo, p_telefono: telefono });
+
+/** Solo funciona mientras no haya pagado nada. */
+export const cancelarApartado = (token: string) => rpc<ReservaHuesped>('cancelar_apartado', { p_token: token });
 
 export type Verificacion = {
   codigo: string;
@@ -209,6 +212,16 @@ export async function sincronizarCanales() {
 /** Dirección que se pega en Booking, Airbnb o Google Calendar. */
 export const urlCalendario = (token: string) =>
   `${import.meta.env.VITE_SUPABASE_URL}/functions/v1/hotel?llave=${token}`;
+
+// ---------- Tareas ----------------------------------------------------------
+
+export const listarTareas = () => rpc<ListaTareas>('tareas_lista');
+export const guardarTarea = (p: NuevaTarea) => rpc<string>('guardar_tarea', { p });
+export const asignarTarea = (id: string, usuario: string | null) => rpc<void>('asignar_tarea', { p_id: id, p_user: usuario });
+export const marcarTarea = (id: string, hecha: boolean) => rpc<void>('marcar_tarea', { p_id: id, p_hecha: hecha });
+export const borrarTarea = (id: string) => rpc<void>('borrar_tarea', { p_id: id });
+/** Notificación al celular de quien quedó encargado. Si falla, la tarea igual queda. */
+export const avisarTarea = (id: string) => db().functions.invoke('hotel', { body: { accion: 'tarea', id } }).catch(() => null);
 
 // ---------- Equipo ----------------------------------------------------------
 

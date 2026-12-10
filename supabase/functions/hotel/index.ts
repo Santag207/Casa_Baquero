@@ -4,6 +4,7 @@
 //   POST {accion:"sincronizar"} trae las reservas de otros canales (tarea o administrador)
 //   POST {accion:"resumen"}     resumen del día (tarea o equipo)
 //   POST {accion:"clave"}       clave pública de las notificaciones (equipo)
+//   POST {accion:"tarea"}       avisa a quien le asignaron una tarea (administrador)
 //
 // Se publica sin "Verify JWT": cada acción comprueba por su cuenta quién llama.
 //
@@ -269,6 +270,21 @@ async function resumen(c: Contexto, tarea: boolean) {
   return json({ ok: true, push, correo: correoEstado });
 }
 
+// ---------------------------------------------------------------- Tareas
+/** El texto sale de la base: quien llama solo dice cuál tarea es. */
+async function avisarTarea(c: Contexto, id: string) {
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) return json({ ok: false }, 400);
+  const { data: t } = await c.db.from("tareas").select("titulo, asignada_a, hecha_en").eq("id", id).maybeSingle();
+  if (!t?.asignada_a || t.hecha_en) return json({ ok: true, push: 0 });
+  const push = await avisar(c.db, [t.asignada_a], () => ({
+    titulo: "Tienes una tarea nueva",
+    texto: t.titulo,
+    ruta: "/recepcion",
+    etiqueta: `tarea-${id}`,
+  }));
+  return json({ ok: true, push });
+}
+
 // ---------------------------------------------------------------- Entrada
 Deno.serve(async (req: Request) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: CORS });
@@ -288,7 +304,7 @@ Deno.serve(async (req: Request) => {
 
     const crudo = await req.text();
     if (crudo.length > 600) return json({ ok: false }, 413);
-    let pedido: { accion?: unknown; token?: unknown; reenviar?: unknown };
+    let pedido: { accion?: unknown; token?: unknown; reenviar?: unknown; id?: unknown };
     try {
       pedido = JSON.parse(crudo || "{}");
     } catch {
@@ -309,6 +325,9 @@ Deno.serve(async (req: Request) => {
       case "clave":
         if (!(await tienePermiso(c, "es_personal"))) return json({ ok: false }, 403);
         return json({ ok: true, clave: (await claves(c.db)).vapid_publica });
+      case "tarea":
+        if (!(await tienePermiso(c, "es_admin"))) return json({ ok: false }, 403);
+        return await avisarTarea(c, String(pedido.id ?? ""));
       default:
         return json({ ok: false }, 400);
     }
