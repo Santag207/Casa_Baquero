@@ -2,11 +2,12 @@
    Se abre con el enlace secreto, o buscando con código y celular. */
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { CalendarPlus, Check, CircleCheckBig, CircleX, Clock, Copy, Heart, Hourglass, MessageCircle, Upload } from 'lucide-react';
+import { CalendarPlus, Check, CircleCheckBig, CircleX, Clock, Copy, Download, Heart, Hourglass, MessageCircle, Upload } from 'lucide-react';
 import { CodigoQR } from '../components/reserva/CodigoQR';
 import { useCatalogo } from '../context/Catalogo';
 import { useTexto } from '../i18n/reserva';
 import { cancelarApartado, consultarReserva, reservaPorToken, subirComprobante } from '../lib/api';
+import { crearComprobante, descargar } from '../lib/comprobante';
 import { enlaceGoogleCalendar, enlaceWhatsApp, fechaLarga, pesos } from '../lib/fechas';
 import type { ReservaHuesped } from '../lib/tipos';
 
@@ -102,6 +103,8 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
   const [error, setError] = useState('');
   const [porCancelar, setPorCancelar] = useState(false);
   const [copiado, setCopiado] = useState(false);
+  const [creando, setCreando] = useState(false);
+  const [falloPDF, setFalloPDF] = useState(false);
   const Sello = SELLO[r.estado];
   /** Por dónde va: apartado, pago y confirmación. */
   const etapa = r.estado === 'pendiente' ? 1 : r.estado === 'en_revision' ? 2 : 3;
@@ -113,6 +116,19 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
     }).catch(() => {});
   const activa = ['pendiente', 'en_revision', 'confirmada'].includes(r.estado);
   const sitio = ajustes.url_sitio || window.location.origin;
+
+  const bajarPDF = async () => {
+    setCreando(true);
+    setFalloPDF(false);
+    try {
+      descargar(await crearComprobante(r, { tx, lang, ajustes, sitio }), `Casa-Baquero-${r.codigo}.pdf`);
+    } catch (e) {
+      console.error(e);
+      setFalloPDF(true);
+    } finally {
+      setCreando(false);
+    }
+  };
 
   const subir = async (archivo?: File) => {
     if (!archivo) return;
@@ -195,6 +211,12 @@ function Vista({ reserva: r, actualizar, cerrar }: { reserva: ReservaHuesped; ac
             <p className="suave">{tx('muestraQR')}</p>
           </>
         )}
+        {(activa || r.estado === 'completada') && (
+          <button type="button" className="btn btn--primary btn--ancho reserva-vista__pdf" disabled={creando} onClick={() => void bajarPDF()}>
+            <Download size={18} /> {tx(creando ? 'creandoPDF' : 'descargarPDF')}
+          </button>
+        )}
+        {falloPDF && <p className="aviso aviso--error" role="alert">{tx('falloPDF')}</p>}
       </section>
 
       <section className="tarjeta">
