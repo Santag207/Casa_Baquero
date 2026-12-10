@@ -4,12 +4,12 @@ import { ContentPage } from './ContentPage';
 export function RomanticPage() {
   const { t } = useLanguage();
   const gallery = [
-    '/media/29226/finca-hotel-casa-baquero-villavicencio-eventos-7.jpg',
-    '/media/29081/finca-hotel-casa-baquero-villavicencio-a1.jpg',
-    '/media/2266/noche-romantica-finca-hotel-casa-baquero-villavicencio.jpg',
-    '/media/2273/tranquilidad-finca-hotel-casa-baquero-villavicencio.jpg',
-    '/media/2264/love-finca-hotel-casa-baquero-villavicencio.jpg',
-    '/media/2248/celebracion-finca-hotel-casa-baquero-villavicencio.jpg',
+    '/img/salon-1.webp',
+    '/img/cabana-1.webp',
+    '/img/hab-103-1.webp',
+    '/img/jardin-3.webp',
+    '/img/hab-205-1.webp',
+    '/img/restaurante-2.webp',
   ].map((src, i) => ({ src, alt: `Plan romántico Casa Baquero ${i + 1}` }));
 
   return (
@@ -18,7 +18,7 @@ export function RomanticPage() {
         eyebrow: t.romantic.eyebrow,
         title: t.romantic.title,
         subtitle: t.romantic.subtitle,
-        heroImage: '/media/2266/noche-romantica-finca-hotel-casa-baquero-villavicencio.jpg',
+        heroImage: '/img/hab-103-1.webp',
         cta: { label: t.romantic.cta, to: '/contacto' },
         sections: [
           {

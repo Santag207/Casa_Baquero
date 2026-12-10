@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../context/LanguageContext';
 import { SITE } from '../data/site';
 import { media } from '../data/media';
-import { openWhatsAppReservation } from '../utils/whatsapp';
+import { enlaceWhatsApp } from '../lib/fechas';
 import './ContactPage.scss';
 
 export function ContactPage() {
@@ -22,7 +22,7 @@ export function ContactPage() {
       '',
       form.message,
     ].join('\n');
-    openWhatsAppReservation(text);
+    window.open(enlaceWhatsApp(SITE.phones.whatsappDigits, text), '_blank', 'noopener,noreferrer');
     setSent(true);
   };
 
@@ -30,7 +30,7 @@ export function ContactPage() {
     <div className="contact-page">
       <header
         className="page-hero"
-        style={{ backgroundImage: `url(${media('/media/29214/hotel-villavicencio-finca-casa-baquero-7c.jpg', 1600)})` }}
+        style={{ backgroundImage: `url(${media('/img/jardin-2.webp', 1600)})` }}
       >
         <div className="container">
           <h1>{t.contact.pageTitle}</h1>

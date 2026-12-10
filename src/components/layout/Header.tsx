@@ -4,7 +4,6 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { NAV_LINKS, SITE } from '../../data/site';
 import { media } from '../../data/media';
-import { useCart } from '../../hooks/useCart';
 import { useTheme } from '../../context/ThemeContext';
 import { useLanguage } from '../../context/LanguageContext';
 import { LANGUAGE_NAMES } from '../../i18n';
@@ -18,7 +17,6 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [langOpen, setLangOpen] = useState(false);
   const location = useLocation();
-  useCart();
   const { theme, toggleTheme } = useTheme();
   const { lang, setLang, t } = useLanguage();
   const langRef = useRef<HTMLDivElement>(null);
@@ -53,14 +51,7 @@ export function Header() {
         animate={{ paddingBlock: scrolled ? '0.75rem' : '1.25rem' }}
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
       >
-        <a
-          href="/"
-          className="header__brand"
-          onClick={(e) => {
-            e.preventDefault();
-            window.location.href = '/';
-          }}
-        >
+        <Link to="/" className="header__brand">
           <img
             src={media('/images/hero/logo-hotel-casa-baquero.png')}
             alt={SITE.name}
@@ -70,35 +61,21 @@ export function Header() {
             <span className="header__name">{SITE.name}</span>
             <span className="header__tag">{SITE.tagline}</span>
           </span>
-        </a>
+        </Link>
 
         <nav className="header__nav" aria-label={t.header.navAria}>
-          {NAV_LINKS.map((link) =>
-            link.to === '/' ? (
-              <a
-                key={link.to}
-                href="/"
-                className="header__link"
-                onClick={(e) => {
-                  e.preventDefault();
-                  window.location.href = '/';
-                }}
-              >
-                {link.label}
-              </a>
-            ) : (
+          {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
-                end={false}
+                end={link.to === '/'}
                 className={({ isActive }) =>
                   `header__link${isActive ? ' header__link--active' : ''}`
                 }
               >
-                {link.label}
+                {t.nav[link.clave]}
               </NavLink>
-            ),
-          )}
+          ))}
         </nav>
 
         <div className="header__actions">
@@ -188,7 +165,7 @@ export function Header() {
                     `header__mobile-link${isActive ? ' header__link--active' : ''}`
                   }
                 >
-                  {link.label}
+                  {t.nav[link.clave]}
                 </NavLink>
               </motion.div>
             ))}

@@ -4,9 +4,9 @@ import { ContentPage } from './ContentPage';
 export function EventsPage() {
   const { t } = useLanguage();
   const gallery = [
-    '/media/29228/finca-hotel-casa-baquero-villavicencio-eventos-9.jpg',
-    '/media/29226/finca-hotel-casa-baquero-villavicencio-eventos-7.jpg',
-    '/media/2248/celebracion-finca-hotel-casa-baquero-villavicencio.jpg',
+    '/img/salon-2.webp',
+    '/img/salon-1.webp',
+    '/img/restaurante-2.webp',
   ].map((src, i) => ({ src, alt: `Eventos Casa Baquero ${i + 1}` }));
 
   return (
@@ -15,7 +15,7 @@ export function EventsPage() {
         eyebrow: t.events.eyebrow,
         title: t.events.title,
         subtitle: t.events.subtitle,
-        heroImage: '/media/29228/finca-hotel-casa-baquero-villavicencio-eventos-9.jpg',
+        heroImage: '/img/salon-2.webp',
         cta: { label: t.events.cta, to: '/contacto' },
         sections: [
           {

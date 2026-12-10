@@ -11,7 +11,7 @@ export function PetsPage() {
         config={{
           title: t.pets.title,
           subtitle: t.pets.subtitle,
-          heroImage: '/media/28781/image-banner-2-hotel-casa-baquero.png',
+          heroImage: '/img/restaurante-3.webp',
           cta: { label: t.pets.cta, to: '/contacto' },
           sections: [
             {
@@ -24,7 +24,7 @@ export function PetsPage() {
             },
           ],
           gallery: [
-            { src: '/media/46438/hotel-villavicencio-finca-casa-baquero-aeropuerto-restrepo-meta-piscina.jpg', alt: t.pets.imageAlt },
+            { src: '/img/piscina-2.webp', alt: t.pets.imageAlt },
           ],
         }}
       />
@@ -37,7 +37,7 @@ export function PetsPage() {
             </Link>
           </p>
           <img
-            src={media('/media/28781/image-banner-2-hotel-casa-baquero.png', 200)}
+            src={media('/img/restaurante-3.webp', 200)}
             alt=""
             style={{ margin: '2rem auto', maxWidth: 180 }}
           />

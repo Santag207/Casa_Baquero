@@ -18,5 +18,9 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      // Las pantallas piden datos al servidor al abrirse; eso va en un efecto.
+      'react-hooks/set-state-in-effect': 'off',
+    },
   },
 ])

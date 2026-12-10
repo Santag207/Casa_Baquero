@@ -34,19 +34,15 @@ export const SITE = {
   extraGuestLowSeason: 20000,
 } as const;
 
-export interface NavLink {
-  label: string;
-  to: string;
-}
-
-export const NAV_LINKS: NavLink[] = [
-  { label: 'Inicio', to: '/' },
-  { label: 'Habitaciones', to: '/habitaciones' },
-  { label: 'Actividades', to: '/actividades' },
-  { label: 'Nosotros', to: '/nosotros' },
-  { label: 'Contacto', to: '/contacto' },
-  { label: 'FAQ', to: '/faq' },
-];
+/** La etiqueta sale de las traducciones: t.nav[clave]. */
+export const NAV_LINKS = [
+  { clave: 'home', to: '/' },
+  { clave: 'rooms', to: '/habitaciones' },
+  { clave: 'activities', to: '/actividades' },
+  { clave: 'about', to: '/nosotros' },
+  { clave: 'contact', to: '/contacto' },
+  { clave: 'faq', to: '/faq' },
+] as const;
 
 export const HERO_SLIDES = [
   '/images/hero/hero-1.jpg',
@@ -67,7 +63,7 @@ export const HOME_BLOCKS = [
     subtitle: 'el Llano Colombiano',
     text: 'Déjate cautivar por los paisajes y atardeceres más sorprendentes, así como aves y especies exóticas.',
     cta: { label: 'Ven al Llano', to: '/el-llano' },
-    image: '/media/46438/hotel-villavicencio-finca-casa-baquero-aeropuerto-restrepo-meta-piscina.jpg',
+    image: '/img/piscina-2.webp',
   },
 ];
 

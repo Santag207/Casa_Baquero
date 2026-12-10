@@ -144,7 +144,7 @@ export function RulesPage() {
         className="rules-hero page-hero"
         style={{
           backgroundImage: `url(${media(
-            '/media/29471/a-hotel-villavicencio-casa-baquero-15bb.jpg',
+            '/img/cabana-1.webp',
             1920,
             1080
           )})`,
@@ -284,7 +284,7 @@ export function RulesPage() {
           className="rules-cta__image"
           style={{
             backgroundImage: `url(${media(
-              HOME_GALLERY[1]?.src || '/media/23214/finca-hotel-casa-baquero-villavicencio-piscina-2.jpeg',
+              HOME_GALLERY[1]?.src || '/img/piscina-1.webp',
               900,
               700
             )})`,

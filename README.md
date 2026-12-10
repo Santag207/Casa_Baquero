@@ -1,55 +1,92 @@
-# Finca Hotel Casa Baquero — Sitio web
+# Finca Hotel Casa Baquero
 
-Sitio moderno en **React + Vite** con el contenido de [casabaquero.com](https://www.casabaquero.com/): habitaciones, plan romántico, eventos, llano, mascotas, galerías, tour 360° (Kuula) y reservas multi-paso con envío por **WhatsApp**.
+Página del hotel en Villavicencio con reservas en línea por habitación, panel del dueño, app de
+recepción para el celular y conexión con Booking, Airbnb y Google Calendar.
 
-## Desarrollo local
-
-```bash
-cd C:\Users\santi\Projects\casa-baquero
+```
 npm install
 npm run dev
 ```
 
-## Variables de entorno (Vercel)
+## Las partes
 
-Copia `.env.example` y configura en el panel de Vercel:
+| Dirección | Para quién | Qué hace |
+|---|---|---|
+| `/` y `/habitaciones` | Público | El hotel, fotos y tarifas |
+| `/reservar` | Huéspedes | Fechas → habitación → extras → datos. Queda apartada con código y QR |
+| `/mi-reserva` | Huéspedes | Ver la reserva, subir el comprobante de pago |
+| `/admin` | Dueño y administradores | Hoy, calendario por habitaciones, reservas, canales, precios, equipo |
+| `/recepcion` | Todo el equipo | Escanear el QR, entrada y salida con fotos, aseo de cuartos |
+| `/app` | Equipo | Lo que abre la app instalada en el celular |
 
-| Variable | Descripción |
-|----------|-------------|
-| `VITE_GOOGLE_CALENDAR_API_KEY` | API Key de Google Cloud con Calendar API habilitada |
-| `VITE_GOOGLE_CALENDAR_ID` | ID del calendario público (ej. `xxx@group.calendar.google.com`) |
+## Poner en marcha (una sola vez)
 
-### Google Calendar + FullCalendar
+1. **Base de datos:** en Supabase → SQL Editor, ejecuta en orden los archivos de
+   `supabase/migrations` (`0001` a `0005`).
+2. **Funciones:** publica `supabase/functions/hotel` y `supabase/functions/equipo`
+   **sin "Verify JWT"** (cada una comprueba por su cuenta quién llama).
+3. **Tu cuenta de dueño:** en Supabase → Authentication → Users → *Add user*, y luego en SQL Editor:
 
-1. Crear proyecto en [Google Cloud Console](https://console.cloud.google.com/).
-2. Habilitar **Google Calendar API** y crear una **API Key** (restringir por dominio en producción).
-3. Crear un calendario en Google Calendar y marcarlo como **público**.
-4. En el calendario, crear eventos de fondo con títulos que contengan **Alta**, **Media** o **Baja** para colorear temporadas.
-5. Marcar reservas confirmadas con títulos como **Ocupado** o **Reserva**.
+   ```sql
+   insert into public.admins (user_id)
+   select id from auth.users where email = 'TU-CORREO';
+   ```
 
-Sin API Key, el sitio muestra temporadas demo y calcula precios con la lógica colombiana en código.
+   La primera cuenta queda como **dueño** y no se puede eliminar.
+4. En Supabase → Authentication → Sign In / Providers, apaga **Allow new users to sign up**.
+5. **Publicar:** en Vercel agrega `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`
+   (los de `.env.local`).
+6. Entra a `/admin` → **Ajustes y avisos** y escribe las instrucciones de pago y la dirección
+   publicada de la página (la usan el QR y los correos).
 
-## Despliegue en Vercel
+## Correos
 
-1. Importar el repositorio en [vercel.com](https://vercel.com).
-2. Framework: **Vite** — comando build: `npm run build` — salida: `dist`.
-3. Añadir las variables `VITE_*` anteriores.
-4. Conectar dominio personalizado y HTTPS (automático).
+En Supabase → Edge Functions → Secrets agrega `GMAIL_USER` y `GMAIL_APP_PASSWORD`
+(contraseña de aplicación de https://myaccount.google.com/apppasswords). Sin ellos todo funciona,
+pero no salen correos.
 
-## Tour virtual Kuula
+## Booking, Airbnb y Google Calendar
 
-Editar la URL en `src/data/site.ts` → `kuulaTour`:
+Se conectan por enlaces de calendario (iCal), en `/admin` → **Booking y Airbnb**:
 
-```ts
-kuulaTour: 'https://kuula.co/share/collection/7lpl9?fs=1&vr=0&logo=0&info=0&thumbs=1',
-```
+- **Traer:** pega el enlace de "Exportar calendario" de cada habitación. Se revisa cada 15 minutos.
+- **Avisar:** copia el enlace de cada habitación y pégalo en "Importar calendario" del otro sitio.
+  Solo comparte fechas ocupadas, nunca datos de huéspedes.
+- **Google Calendar:** agrega el calendario privado "Desde URL" para ver todas las reservas.
 
-## WhatsApp
+Si dos canales venden la misma noche, aparece una alerta y llega una notificación.
 
-Reservas y contacto usan `+57 310 818 8183` (`api.whatsapp.com`).
+Límites de este método: los otros sitios solo envían fechas (no nombre ni valor), y cada uno
+actualiza a su ritmo, a veces con horas de retraso. Una integración instantánea exige ser
+socio certificado de cada plataforma o contratar un *channel manager*.
 
-## Estructura
+## Avisos en el celular y app
 
-- `src/data/` — habitaciones, textos, galerías
-- `src/components/booking/` — calendario FullCalendar + wizard tipo Marriott
-- `src/pages/` — una ruta por sección del sitio original
+Entra a `/app`, instala (Android: *Instalar app*; iPhone: *Compartir → Agregar a inicio*) y en
+**Avisos en este celular** toca *Activar*. Llegan: reservas nuevas, pagos por revisar, cruces
+entre canales y el resumen de cada mañana.
+
+## Equipo
+
+| Rol | Puede | Quién lo crea o elimina |
+|---|---|---|
+| Dueño | Todo | Es uno solo y no se puede eliminar |
+| Administrador | Todo el panel y manejar trabajadores | Solo el dueño |
+| Trabajador | Recepción, entradas, salidas y aseo | Dueño o administrador |
+
+## Seguridad
+
+- El público no puede leer ni cambiar reservas; todo pasa por funciones que validan los datos.
+- El precio siempre lo calcula el servidor.
+- La base de datos impide dos reservas en la misma habitación y fecha.
+- Límites contra abusos: apartados falsos, intentos de adivinar códigos, extras o cantidades inválidas.
+- Las sesiones vencen a las 12 horas y se cierran por inactividad.
+- Los enlaces de calendario solo pueden ser de servicios conocidos.
+- Cabeceras de seguridad en `vercel.json`.
+
+## Dónde está cada cosa
+
+- `src/pages` — la página pública · `src/panel` — panel y recepción
+- `supabase/migrations` — base de datos · `supabase/functions` — correos, calendarios, cuentas
+- `public/img` — fotos optimizadas (las originales están en `Fotos_Finca_Fotos_Baquero`, fuera del repositorio)
+- `src/data/respaldo.json` — copia de las habitaciones que se muestra si la base no responde

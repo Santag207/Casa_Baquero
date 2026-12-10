@@ -11,7 +11,7 @@ export function GalleriesPage() {
       <header
         className="page-hero"
         style={{
-          backgroundImage: `url(${media('/media/29473/a-hotel-villavicencio-casa-baquero-18bb.jpg', 1600)})`,
+          backgroundImage: `url(${media('/img/restaurante-3.webp', 1600)})`,
         }}
       >
         <div className="container">

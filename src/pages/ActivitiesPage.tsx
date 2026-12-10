@@ -28,12 +28,12 @@ export function ActivitiesPage() {
   ];
 
   const activityMeta = [
-    { icon: <Waves size={32} strokeWidth={1.5} />, image: '/media/23214/finca-hotel-casa-baquero-villavicencio-piscina-2.jpeg' },
-    { icon: <Flame size={32} strokeWidth={1.5} />, image: '/media/29466/a-hotel-villavicencio-casa-baquero-9bb.jpg' },
-    { icon: <Dumbbell size={32} strokeWidth={1.5} />, image: '/media/29464/a-hotel-villavicencio-casa-baquero-7bb.jpg' },
-    { icon: <TreePine size={32} strokeWidth={1.5} />, image: '/media/29243/finca-hotel-casa-baquero-villavicencio-b2.jpg' },
-    { icon: <Fish size={32} strokeWidth={1.5} />, image: '/media/29245/finca-hotel-casa-baquero-villavicencio-cascadas-b1.jpg' },
-    { icon: <Bike size={32} strokeWidth={1.5} />, image: '/media/29247/finca-hotel-casa-baquero-villavicencio-b5.jpg' },
+    { icon: <Waves size={32} strokeWidth={1.5} />, image: '/img/piscina-1.webp' },
+    { icon: <Flame size={32} strokeWidth={1.5} />, image: '/img/entrada-2.webp' },
+    { icon: <Dumbbell size={32} strokeWidth={1.5} />, image: '/img/salon-1.webp' },
+    { icon: <TreePine size={32} strokeWidth={1.5} />, image: '/img/salon-1.webp' },
+    { icon: <Fish size={32} strokeWidth={1.5} />, image: '/img/piscina-7.webp' },
+    { icon: <Bike size={32} strokeWidth={1.5} />, image: '/img/salon-2.webp' },
   ];
 
   const activities = t.activities.activities.map((act, i) => ({
@@ -63,7 +63,7 @@ export function ActivitiesPage() {
         className="activities-hero page-hero"
         style={{
           backgroundImage: `url(${media(
-            '/media/29246/finca-hotel-casa-baquero-villavicencio-b4.jpg',
+            '/img/piscina-4.webp',
             1920,
             1080
           )})`,
@@ -313,7 +313,7 @@ export function ActivitiesPage() {
           className="activities-split-cta__image"
           style={{
             backgroundImage: `url(${media(
-              '/media/2266/noche-romantica-finca-hotel-casa-baquero-villavicencio.jpg',
+              '/img/hab-103-1.webp',
               900,
               700
             )})`,

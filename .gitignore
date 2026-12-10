@@ -12,6 +12,10 @@ dist
 dist-ssr
 *.local
 
+# Fotos y videos originales (12 GB): no van al repositorio.
+Fotos_Finca_Fotos_Baquero/
+INSTALAR-BASE-DE-DATOS.sql
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json

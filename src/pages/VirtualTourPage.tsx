@@ -9,7 +9,7 @@ export function VirtualTourPage() {
     <div className="virtual-tour">
       <header
         className="page-hero"
-        style={{ backgroundImage: `url(${media('/media/29466/a-hotel-villavicencio-casa-baquero-9bb.jpg', 1600)})`, minHeight: '40vh' }}
+        style={{ backgroundImage: `url(${media('/img/entrada-2.webp', 1600)})`, minHeight: '40vh' }}
       >
         <div className="container">
           <span className="section-header__eyebrow" style={{ color: 'rgba(255,255,255,0.85)' }}>{t.virtualTour.eyebrow}</span>

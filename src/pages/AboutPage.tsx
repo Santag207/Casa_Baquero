@@ -61,9 +61,9 @@ export function AboutPage() {
   });
 
   const teamImages = [
-    '/media/2273/tranquilidad-finca-hotel-casa-baquero-villavicencio.jpg',
-    '/media/2248/celebracion-finca-hotel-casa-baquero-villavicencio.jpg',
-    '/media/29226/finca-hotel-casa-baquero-villavicencio-eventos-7.jpg',
+    '/img/jardin-3.webp',
+    '/img/restaurante-2.webp',
+    '/img/salon-1.webp',
   ];
 
   const team = t.about.team.map((m, i) => ({
@@ -87,7 +87,7 @@ export function AboutPage() {
         className="about-hero page-hero"
         style={{
           backgroundImage: `url(${media(
-            '/media/29461/a-hotel-villavicencio-casa-baquero-4bb.jpg',
+            '/img/restaurante-1.webp',
             1920,
             1080
           )})`,
@@ -139,14 +139,14 @@ export function AboutPage() {
           >
             <div className="about-intro__img-primary">
               <img
-                src={media(HOME_GALLERY[2]?.src || '/media/29464/a-hotel-villavicencio-casa-baquero-7bb.jpg', 700, 900)}
+                src={media(HOME_GALLERY[2]?.src || '/img/salon-1.webp', 700, 900)}
                 alt="Casa Baquero, finca hotel en Villavicencio"
                 loading="lazy"
               />
             </div>
             <div className="about-intro__img-secondary">
               <img
-                src={media(HOME_GALLERY[3]?.src || '/media/29461/a-hotel-villavicencio-casa-baquero-4bb.jpg', 400, 500)}
+                src={media(HOME_GALLERY[3]?.src || '/img/restaurante-1.webp', 400, 500)}
                 alt="Jardines de Casa Baquero"
                 loading="lazy"
               />
@@ -380,7 +380,7 @@ export function AboutPage() {
       <section className="about-contact">
         <div className="about-contact__image">
           <img
-            src={media(HOME_GALLERY[5]?.src || '/media/29073/finca-hotel-casa-baquero-villavicencio-b5.jpg', 800, 700)}
+            src={media(HOME_GALLERY[5]?.src || '/img/bbq-1.webp', 800, 700)}
             alt="Atardecer en Casa Baquero"
             loading="lazy"
           />

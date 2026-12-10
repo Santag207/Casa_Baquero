@@ -1,0 +1,8 @@
+project_id = "pbumhncqkdnwptgqqjcf"
+
+# Cada función comprueba por su cuenta quién la llama.
+[functions.hotel]
+verify_jwt = false
+
+[functions.equipo]
+verify_jwt = false

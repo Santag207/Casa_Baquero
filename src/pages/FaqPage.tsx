@@ -102,7 +102,7 @@ export function FaqPage() {
         className="faq-hero page-hero"
         style={{
           backgroundImage: `url(${media(
-            '/media/29473/a-hotel-villavicencio-casa-baquero-18bb.jpg',
+            '/img/restaurante-3.webp',
             1920,
             1080
           )})`,
@@ -229,7 +229,7 @@ export function FaqPage() {
         <div
           className="faq-cta__image"
           style={{
-            backgroundImage: `url(${media(HOME_GALLERY[4]?.src || '/media/29466/a-hotel-villavicencio-casa-baquero-9bb.jpg', 900, 700)})`,
+            backgroundImage: `url(${media(HOME_GALLERY[4]?.src || '/img/entrada-2.webp', 900, 700)})`,
           }}
         />
         <div className="faq-cta__content">

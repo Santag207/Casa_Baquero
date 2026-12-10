@@ -6,39 +6,39 @@ export interface GalleryGroup {
 }
 
 const hotelImages = [
-  '/media/29466/a-hotel-villavicencio-casa-baquero-9bb.jpg',
-  '/media/23214/finca-hotel-casa-baquero-villavicencio-piscina-2.jpeg',
-  '/media/29464/a-hotel-villavicencio-casa-baquero-7bb.jpg',
-  '/media/29461/a-hotel-villavicencio-casa-baquero-4bb.jpg',
-  '/media/11591/hotel-casa-baquero-villavicencio-01.jpg',
-  '/media/29069/finca-hotel-casa-baquero-villavicencio-b1.jpg',
-  '/media/29074/finca-hotel-casa-baquero-villavicencio-b6.jpg',
-  '/media/29073/finca-hotel-casa-baquero-villavicencio-b5.jpg',
-  '/media/29077/finca-hotel-casa-baquero-villavicencio-b9.jpg',
-  '/media/29473/a-hotel-villavicencio-casa-baquero-18bb.jpg',
-  '/media/29471/a-hotel-villavicencio-casa-baquero-15bb.jpg',
-  '/media/29469/a-hotel-villavicencio-casa-baquero-12bb.jpg',
-  '/media/29470/a-hotel-villavicencio-casa-baquero-13bb.jpg',
-  '/media/29468/a-hotel-villavicencio-casa-baquero-11bb.jpg',
+  '/img/entrada-2.webp',
+  '/img/piscina-1.webp',
+  '/img/salon-1.webp',
+  '/img/restaurante-1.webp',
+  '/img/piscina-4.webp',
+  '/img/salon-2.webp',
+  '/img/juegos-1.webp',
+  '/img/bbq-1.webp',
+  '/img/jardin-2.webp',
+  '/img/restaurante-3.webp',
+  '/img/cabana-1.webp',
+  '/img/entrada-3.webp',
+  '/img/salon-3.webp',
+  '/img/entrada-2.webp',
 ];
 
 const llanoImages = [
-  '/media/29243/finca-hotel-casa-baquero-villavicencio-b2.jpg',
-  '/media/29244/finca-hotel-casa-baquero-villavicencio-b3.jpg',
-  '/media/29245/finca-hotel-casa-baquero-cascadas-villavicencio-b1.jpg',
-  '/media/29246/finca-hotel-casa-baquero-villavicencio-b4.jpg',
-  '/media/29247/finca-hotel-casa-baquero-villavicencio-b5.jpg',
-  '/media/29248/finca-hotel-casa-baquero-villavicencio-b6.jpg',
-  '/media/29249/finca-hotel-casa-baquero-villavicencio-b7.jpg',
-  '/media/29251/cultura-llanera-finca-hotel-casa-baquero-villavicencio.jpg',
+  '/img/salon-1.webp',
+  '/img/restaurante-1.webp',
+  '/img/jardin-1.webp',
+  '/img/piscina-4.webp',
+  '/img/salon-2.webp',
+  '/img/juegos-1.webp',
+  '/img/bbq-1.webp',
+  '/img/jardin-2.webp',
 ];
 
 const familyImages = [
-  '/media/29226/finca-hotel-casa-baquero-villavicencio-eventos-7.jpg',
-  '/media/2248/celebracion-finca-hotel-casa-baquero-villavicencio.jpg',
-  '/media/2264/love-finca-hotel-casa-baquero-villavicencio.jpg',
-  '/media/2273/tranquilidad-finca-hotel-casa-baquero-villavicencio.jpg',
-  '/media/2266/noche-romantica-finca-hotel-casa-baquero-villavicencio.jpg',
+  '/img/salon-1.webp',
+  '/img/restaurante-2.webp',
+  '/img/hab-205-1.webp',
+  '/img/jardin-3.webp',
+  '/img/hab-103-1.webp',
 ];
 
 function mapImages(paths: string[], prefix: string) {

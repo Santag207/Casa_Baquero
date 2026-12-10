@@ -1,0 +1,709 @@
+{
+ "habitaciones": [
+  {
+   "id": "101",
+   "nombre": "Habitación 101",
+   "zona": "Primer piso",
+   "capacidad": 2,
+   "camas": "1 cama doble",
+   "resumen": "Doble y acogedora, a pasos de la piscina.",
+   "descripcion": "En el primer piso, con cama doble de madera, baño privado, ventilador y televisión satelital. Ideal para una pareja o para quien viaja solo.",
+   "comodidades": [
+    "Ventilador",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/hab-101-1.webp",
+    "/img/hab-101-2.webp",
+    "/img/hab-101-3.webp"
+   ],
+   "precio_baja": 120000,
+   "precio_media": 130000,
+   "precio_alta": 140000,
+   "componentes": [],
+   "orden": 1,
+   "activa": true
+  },
+  {
+   "id": "102",
+   "nombre": "Habitación 102",
+   "zona": "Primer piso",
+   "capacidad": 3,
+   "camas": "1 cama doble y 1 sencilla",
+   "resumen": "Para tres, con ventanas a los jardines.",
+   "descripcion": "Cama doble y cama sencilla, baño privado, ventilador y televisión satelital. Cómoda para una familia pequeña.",
+   "comodidades": [
+    "Ventilador",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/hab-102-1.webp",
+    "/img/hab-102-2.webp",
+    "/img/hab-102-3.webp"
+   ],
+   "precio_baja": 190000,
+   "precio_media": 200000,
+   "precio_alta": 210000,
+   "componentes": [],
+   "orden": 2,
+   "activa": true
+  },
+  {
+   "id": "103",
+   "nombre": "Habitación 103",
+   "zona": "Primer piso",
+   "capacidad": 2,
+   "camas": "1 cama king de 1,60 m",
+   "resumen": "Cama amplia y tocador, junto al corredor.",
+   "descripcion": "Cama de 1,60 m, tocador, baño privado, ventilador y televisión satelital. Para una pareja que quiere más espacio.",
+   "comodidades": [
+    "Ventilador",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/hab-103-1.webp",
+    "/img/hab-103-2.webp",
+    "/img/hab-103-3.webp"
+   ],
+   "precio_baja": 140000,
+   "precio_media": 150000,
+   "precio_alta": 160000,
+   "componentes": [],
+   "orden": 3,
+   "activa": true
+  },
+  {
+   "id": "201",
+   "nombre": "Habitación 201",
+   "zona": "Segundo piso",
+   "capacidad": 4,
+   "camas": "1 cama doble y 2 semidobles",
+   "resumen": "Familiar, fresca y con techo en madera.",
+   "descripcion": "En el segundo piso, con una cama doble y dos semidobles, aire acondicionado, baño privado y televisión satelital.",
+   "comodidades": [
+    "Aire acondicionado",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/hab-201-1.webp",
+    "/img/hab-201-2.webp",
+    "/img/hab-201-3.webp"
+   ],
+   "precio_baja": 300000,
+   "precio_media": 320000,
+   "precio_alta": 340000,
+   "componentes": [],
+   "orden": 4,
+   "activa": true
+  },
+  {
+   "id": "202",
+   "nombre": "Habitación 202",
+   "zona": "Segundo piso",
+   "capacidad": 4,
+   "camas": "1 cama doble y 1 semidoble",
+   "resumen": "Con vista a la piscina y nido de cama opcional.",
+   "descripcion": "Cama doble y semidoble, aire acondicionado, baño privado y televisión satelital. Se puede sumar un nido de cama debajo de la principal.",
+   "comodidades": [
+    "Aire acondicionado",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi",
+    "Nido de cama opcional"
+   ],
+   "fotos": [
+    "/img/hab-202-1.webp",
+    "/img/hab-202-2.webp",
+    "/img/hab-202-3.webp"
+   ],
+   "precio_baja": 230000,
+   "precio_media": 240000,
+   "precio_alta": 260000,
+   "componentes": [],
+   "orden": 5,
+   "activa": true
+  },
+  {
+   "id": "203",
+   "nombre": "Habitación 203",
+   "zona": "Segundo piso",
+   "capacidad": 4,
+   "camas": "1 cama doble y 1 semidoble",
+   "resumen": "Amplio clóset de madera y nido de cama opcional.",
+   "descripcion": "Cama doble y semidoble, aire acondicionado, baño privado y televisión satelital. Se puede sumar un nido de cama debajo de la principal.",
+   "comodidades": [
+    "Aire acondicionado",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi",
+    "Nido de cama opcional"
+   ],
+   "fotos": [
+    "/img/hab-203-1.webp",
+    "/img/hab-203-2.webp",
+    "/img/hab-203-3.webp"
+   ],
+   "precio_baja": 230000,
+   "precio_media": 240000,
+   "precio_alta": 260000,
+   "componentes": [],
+   "orden": 6,
+   "activa": true
+  },
+  {
+   "id": "204",
+   "nombre": "Habitación 204",
+   "zona": "Segundo piso",
+   "capacidad": 4,
+   "camas": "1 cama doble y 2 semidobles de 1,20 m",
+   "resumen": "Tres camas amplias para la familia.",
+   "descripcion": "Una cama doble y dos de 1,20 m, aire acondicionado, baño privado y televisión satelital.",
+   "comodidades": [
+    "Aire acondicionado",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/hab-204-1.webp",
+    "/img/hab-204-2.webp",
+    "/img/hab-204-3.webp"
+   ],
+   "precio_baja": 300000,
+   "precio_media": 320000,
+   "precio_alta": 340000,
+   "componentes": [],
+   "orden": 7,
+   "activa": true
+  },
+  {
+   "id": "205",
+   "nombre": "Habitación 205",
+   "zona": "Segundo piso",
+   "capacidad": 2,
+   "camas": "1 cama king",
+   "resumen": "La favorita de las parejas.",
+   "descripcion": "Cama king, tocador de madera, aire acondicionado, baño privado y televisión satelital, con ventana a los árboles.",
+   "comodidades": [
+    "Aire acondicionado",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/hab-205-1.webp",
+    "/img/hab-205-2.webp",
+    "/img/hab-205-3.webp"
+   ],
+   "precio_baja": 180000,
+   "precio_media": 190000,
+   "precio_alta": 200000,
+   "componentes": [],
+   "orden": 8,
+   "activa": true
+  },
+  {
+   "id": "206",
+   "nombre": "Habitación 206",
+   "zona": "Segundo piso",
+   "capacidad": 5,
+   "camas": "1 cama doble y 3 sencillas",
+   "resumen": "Cinco camas para grupos y familias grandes.",
+   "descripcion": "Una cama doble y tres sencillas, aire acondicionado, baño privado y televisión satelital.",
+   "comodidades": [
+    "Aire acondicionado",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/hab-206-1.webp",
+    "/img/hab-206-2.webp",
+    "/img/hab-206-3.webp"
+   ],
+   "precio_baja": 360000,
+   "precio_media": 380000,
+   "precio_alta": 400000,
+   "componentes": [],
+   "orden": 9,
+   "activa": true
+  },
+  {
+   "id": "207",
+   "nombre": "Habitación 207",
+   "zona": "Segundo piso",
+   "capacidad": 6,
+   "camas": "2 camas dobles y 2 sencillas",
+   "resumen": "La más grande: para seis, y hasta ocho con camas extra.",
+   "descripcion": "Dos camas dobles y dos sencillas, vestier, aire acondicionado, televisión y baño privado. Se pueden sumar un nido de cama y un sofá cama.",
+   "comodidades": [
+    "Aire acondicionado",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi",
+    "Vestier",
+    "Nido y sofá cama opcionales"
+   ],
+   "fotos": [
+    "/img/hab-207-1.webp",
+    "/img/hab-207-2.webp",
+    "/img/hab-207-3.webp",
+    "/img/hab-207-4.webp",
+    "/img/hab-207-5.webp"
+   ],
+   "precio_baja": 460000,
+   "precio_media": 480000,
+   "precio_alta": 520000,
+   "componentes": [],
+   "orden": 10,
+   "activa": true
+  },
+  {
+   "id": "cabana-a",
+   "nombre": "Cabaña · habitación A",
+   "zona": "Cabaña",
+   "capacidad": 3,
+   "camas": "1 cama king y 1 de 1 m",
+   "resumen": "Media cabaña, con terraza entre los árboles.",
+   "descripcion": "Una de las dos habitaciones de la cabaña, con cama king y cama de 1 metro, baño propio, ventilador y televisión satelital.",
+   "comodidades": [
+    "Ventilador",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi",
+    "Terraza"
+   ],
+   "fotos": [
+    "/img/cabana-3.webp",
+    "/img/cabana-4.webp",
+    "/img/cabana-1.webp"
+   ],
+   "precio_baja": 190000,
+   "precio_media": 210000,
+   "precio_alta": 240000,
+   "componentes": [],
+   "orden": 11,
+   "activa": true
+  },
+  {
+   "id": "cabana-b",
+   "nombre": "Cabaña · habitación B",
+   "zona": "Cabaña",
+   "capacidad": 3,
+   "camas": "1 cama king y 1 de 1 m",
+   "resumen": "Media cabaña, con terraza entre los árboles.",
+   "descripcion": "Una de las dos habitaciones de la cabaña, con cama king y cama de 1 metro, baño propio, ventilador y televisión satelital.",
+   "comodidades": [
+    "Ventilador",
+    "Baño privado",
+    "TV satelital",
+    "Wi-Fi",
+    "Terraza"
+   ],
+   "fotos": [
+    "/img/cabana-5.webp",
+    "/img/cabana-2.webp"
+   ],
+   "precio_baja": 190000,
+   "precio_media": 210000,
+   "precio_alta": 240000,
+   "componentes": [],
+   "orden": 12,
+   "activa": true
+  },
+  {
+   "id": "cabana",
+   "nombre": "Cabaña completa",
+   "zona": "Cabaña",
+   "capacidad": 6,
+   "camas": "2 habitaciones: cada una con king y cama de 1 m",
+   "resumen": "Toda la cabaña para ustedes, con precio especial.",
+   "descripcion": "Las dos habitaciones de la cabaña, cada una con su baño, terraza propia con mesas y jardín. Sale más económica que alquilarlas por separado.",
+   "comodidades": [
+    "2 habitaciones",
+    "2 baños",
+    "Terraza y jardín",
+    "Ventilador",
+    "TV satelital",
+    "Wi-Fi"
+   ],
+   "fotos": [
+    "/img/cabana-1.webp",
+    "/img/cabana-2.webp",
+    "/img/cabana-3.webp",
+    "/img/cabana-4.webp",
+    "/img/cabana-5.webp"
+   ],
+   "precio_baja": 360000,
+   "precio_media": 380000,
+   "precio_alta": 400000,
+   "componentes": [
+    "cabana-a",
+    "cabana-b"
+   ],
+   "orden": 13,
+   "activa": true
+  }
+ ],
+ "extras": [
+  {
+   "id": "desayuno",
+   "categoria": "comida",
+   "nombre": "Desayuno americano",
+   "descripcion": "Huevos al gusto, arepa, pan, mantequilla y jugo natural o bebida caliente. De 8 a 10 a. m.",
+   "precio": 20000,
+   "unidad": "persona",
+   "maximo": 30,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 1
+  },
+  {
+   "id": "almuerzo",
+   "categoria": "comida",
+   "nombre": "Almuerzo ejecutivo",
+   "descripcion": "Fruta o sopa del día, carne, pollo o pescado, arroz, ensalada y acompañante.",
+   "precio": 25000,
+   "unidad": "persona",
+   "maximo": 30,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 2
+  },
+  {
+   "id": "cena",
+   "categoria": "comida",
+   "nombre": "Cena ejecutiva",
+   "descripcion": "Fruta o sopa del día, carne, pollo o pescado, arroz, ensalada y acompañante.",
+   "precio": 25000,
+   "unidad": "persona",
+   "maximo": 30,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 3
+  },
+  {
+   "id": "ensalada-frutas",
+   "categoria": "comida",
+   "nombre": "Ensalada de frutas",
+   "descripcion": "Fruta fresca de temporada.",
+   "precio": 30000,
+   "unidad": "unidad",
+   "maximo": 20,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 4
+  },
+  {
+   "id": "jugo-leche",
+   "categoria": "comida",
+   "nombre": "Jugo natural en leche",
+   "descripcion": "Hecho al momento.",
+   "precio": 10000,
+   "unidad": "unidad",
+   "maximo": 30,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 5
+  },
+  {
+   "id": "jugo-agua",
+   "categoria": "comida",
+   "nombre": "Jugo natural en agua",
+   "descripcion": "Hecho al momento.",
+   "precio": 8000,
+   "unidad": "unidad",
+   "maximo": 30,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 6
+  },
+  {
+   "id": "limonada-agua",
+   "categoria": "comida",
+   "nombre": "Limonada en agua",
+   "descripcion": "Limonada natural.",
+   "precio": 8000,
+   "unidad": "unidad",
+   "maximo": 30,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 7
+  },
+  {
+   "id": "limonada-soda",
+   "categoria": "comida",
+   "nombre": "Limonada en soda",
+   "descripcion": "Limonada natural con soda.",
+   "precio": 10000,
+   "unidad": "unidad",
+   "maximo": 30,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 8
+  },
+  {
+   "id": "deco-romantica",
+   "categoria": "decoracion",
+   "nombre": "Decoración romántica",
+   "descripcion": "Pétalos, velas y detalles para una noche en pareja.",
+   "precio": 120000,
+   "unidad": "unidad",
+   "maximo": 1,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 9
+  },
+  {
+   "id": "deco-aniversario",
+   "categoria": "decoracion",
+   "nombre": "Decoración de aniversario",
+   "descripcion": "Arreglo floral y detalles para celebrar.",
+   "precio": 100000,
+   "unidad": "unidad",
+   "maximo": 1,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 10
+  },
+  {
+   "id": "deco-cumpleanos",
+   "categoria": "decoracion",
+   "nombre": "Decoración de cumpleaños",
+   "descripcion": "Globos, pancarta y un pequeño pastel.",
+   "precio": 80000,
+   "unidad": "unidad",
+   "maximo": 1,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 11
+  },
+  {
+   "id": "deco-sorpresa",
+   "categoria": "decoracion",
+   "nombre": "Decoración sorpresa",
+   "descripcion": "Cuéntanos la ocasión y la preparamos.",
+   "precio": 65000,
+   "unidad": "unidad",
+   "maximo": 1,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 12
+  },
+  {
+   "id": "nido-de-cama",
+   "categoria": "servicio",
+   "nombre": "Nido de cama",
+   "descripcion": "Cama extra debajo de la principal. Habitaciones 202, 203 y 207.",
+   "precio": 60000,
+   "unidad": "noche",
+   "maximo": 1,
+   "cupo": 1,
+   "habitaciones": [
+    "202",
+    "203",
+    "207"
+   ],
+   "activo": true,
+   "orden": 13
+  },
+  {
+   "id": "sofa-cama",
+   "categoria": "servicio",
+   "nombre": "Sofá cama",
+   "descripcion": "Un puesto más en la habitación 207.",
+   "precio": 60000,
+   "unidad": "noche",
+   "maximo": 1,
+   "cupo": 1,
+   "habitaciones": [
+    "207"
+   ],
+   "activo": true,
+   "orden": 14
+  },
+  {
+   "id": "parrilla",
+   "categoria": "servicio",
+   "nombre": "Servicio de parrilla",
+   "descripcion": "Te preparamos la zona BBQ.",
+   "precio": 50000,
+   "unidad": "unidad",
+   "maximo": 3,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 15
+  },
+  {
+   "id": "llegada-temprana",
+   "categoria": "servicio",
+   "nombre": "Llegada temprana",
+   "descripcion": "Entra desde las 10 a. m., según disponibilidad.",
+   "precio": 40000,
+   "unidad": "unidad",
+   "maximo": 1,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 16
+  },
+  {
+   "id": "salida-tarde",
+   "categoria": "servicio",
+   "nombre": "Salida tarde",
+   "descripcion": "Quédate hasta las 5 p. m. el último día.",
+   "precio": 50000,
+   "unidad": "unidad",
+   "maximo": 1,
+   "cupo": 0,
+   "habitaciones": [],
+   "activo": true,
+   "orden": 17
+  }
+ ],
+ "temporadas": [
+  {
+   "id": "t1",
+   "nombre": "Fin de año 2026-2027",
+   "nivel": "alta",
+   "desde": "2026-12-01",
+   "hasta": "2027-01-31"
+  },
+  {
+   "id": "t2",
+   "nombre": "Semana Santa 2027",
+   "nivel": "alta",
+   "desde": "2027-03-20",
+   "hasta": "2027-03-28"
+  },
+  {
+   "id": "t3",
+   "nombre": "Puente 1 de mayo",
+   "nivel": "alta",
+   "desde": "2027-05-01",
+   "hasta": "2027-05-02"
+  },
+  {
+   "id": "t4",
+   "nombre": "Puente de la Ascensión",
+   "nivel": "alta",
+   "desde": "2027-05-08",
+   "hasta": "2027-05-10"
+  },
+  {
+   "id": "t5",
+   "nombre": "Puente de Corpus",
+   "nivel": "alta",
+   "desde": "2027-05-29",
+   "hasta": "2027-05-31"
+  },
+  {
+   "id": "t6",
+   "nombre": "Vacaciones de mitad de año 2027",
+   "nivel": "alta",
+   "desde": "2027-06-01",
+   "hasta": "2027-07-31"
+  },
+  {
+   "id": "t7",
+   "nombre": "Puente de Boyacá",
+   "nivel": "alta",
+   "desde": "2027-08-07",
+   "hasta": "2027-08-08"
+  },
+  {
+   "id": "t8",
+   "nombre": "Puente de la Asunción",
+   "nivel": "alta",
+   "desde": "2027-08-14",
+   "hasta": "2027-08-16"
+  },
+  {
+   "id": "t9",
+   "nombre": "Puente de octubre",
+   "nivel": "alta",
+   "desde": "2027-10-16",
+   "hasta": "2027-10-18"
+  },
+  {
+   "id": "t10",
+   "nombre": "Puente de Todos los Santos",
+   "nivel": "alta",
+   "desde": "2027-10-30",
+   "hasta": "2027-11-01"
+  },
+  {
+   "id": "t11",
+   "nombre": "Noviembre 2027",
+   "nivel": "media",
+   "desde": "2027-11-01",
+   "hasta": "2027-11-30"
+  },
+  {
+   "id": "t12",
+   "nombre": "Puente de noviembre",
+   "nivel": "alta",
+   "desde": "2027-11-13",
+   "hasta": "2027-11-15"
+  },
+  {
+   "id": "t13",
+   "nombre": "Fin de año 2027-2028",
+   "nivel": "alta",
+   "desde": "2027-12-01",
+   "hasta": "2028-01-31"
+  },
+  {
+   "id": "t14",
+   "nombre": "Semana Santa 2028",
+   "nivel": "alta",
+   "desde": "2028-04-08",
+   "hasta": "2028-04-16"
+  },
+  {
+   "id": "t15",
+   "nombre": "Vacaciones de mitad de año 2028",
+   "nivel": "alta",
+   "desde": "2028-06-01",
+   "hasta": "2028-07-31"
+  },
+  {
+   "id": "t16",
+   "nombre": "Noviembre 2028",
+   "nivel": "media",
+   "desde": "2028-11-01",
+   "hasta": "2028-11-30"
+  }
+ ],
+ "ajustes": {
+  "whatsapp": "573108188183",
+  "url_sitio": "",
+  "iva_porcentaje": 19,
+  "anticipo_porcentaje": 50,
+  "horas_apartado": 24,
+  "max_noches": 30,
+  "hora_entrada": "3:00 p.m.",
+  "hora_salida": "1:00 p.m."
+ }
+}

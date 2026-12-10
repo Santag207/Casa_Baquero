@@ -3,10 +3,12 @@ import { HelpCircle, AlertCircle, Clock, Utensils } from 'lucide-react';
 import { SITE } from '../../data/site';
 import { media } from '../../data/media';
 import { useLanguage } from '../../context/LanguageContext';
+import { useTexto } from '../../i18n/reserva';
 import './Footer.scss';
 
 export function Footer() {
   const { t } = useLanguage();
+  const { tx } = useTexto();
 
   return (
     <footer className="site-footer">
@@ -43,8 +45,9 @@ export function Footer() {
         <div className="site-footer__col">
           <h3>{t.footer.moreInfo}</h3>
           <ul className="site-footer__nav-list">
-            <li><a href="#">{t.footer.dataTreatment}</a></li>
-            <li><a href="#">{t.footer.privacyPolicy}</a></li>
+            <li><Link to="/mi-reserva">{tx('miReserva')}</Link></li>
+            <li><a href={SITE.policies[0].href} target="_blank" rel="noreferrer">{t.footer.privacyPolicy}</a></li>
+            <li><Link to="/app">Equipo del hotel</Link></li>
           </ul>
           
           <div className="site-footer__buttons">
